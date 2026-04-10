@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MMM760 | Week 8 Activity 4 | Legal Compliance Checklist</title>
+  <style>
+    :root {
+      --teal: #006f79; --teal-dark: #0b4f57; --teal-soft: #dff1f3;
+      --orange: #f08b2f; --orange-soft: #fff2e4;
+      --text: #22313a; --muted: #5f6f78; --line: #c9d7dc;
+      --panel: #ffffff; --page: #f5f7f8; --grey-box: #eef1f3;
+      --shadow: 0 8px 24px rgba(24,39,75,0.08); --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: var(--page); color: var(--text); line-height: 1.5; }
+    .page { max-width: 1440px; margin: 0 auto; padding: 24px; }
+    .top-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+    .action-btn { appearance: none; border: 1px solid var(--teal); background: #ffffff; color: var(--teal-dark); border-radius: 999px; padding: 12px 18px; font-size: 14px; font-weight: 700; cursor: pointer; transition: transform 0.15s, background 0.15s, color 0.15s; }
+    .action-btn:hover, .action-btn:focus-visible { background: var(--teal); color: #ffffff; transform: translateY(-1px); outline: none; }
+    .layout { display: grid; grid-template-columns: minmax(0,1fr) 320px; gap: 24px; align-items: start; }
+    .main-card, .sidebar-card { background: var(--panel); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .main-card { padding: 32px; }
+    .sidebar-wrap { position: sticky; top: 20px; display: grid; gap: 18px; }
+    .sidebar-card { padding: 22px; }
+    .eyebrow { font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--teal); margin: 0 0 10px; }
+    h1 { margin: 0; color: var(--teal-dark); font-size: 34px; line-height: 1.15; }
+    .intro { margin: 14px 0 0; max-width: 920px; color: var(--muted); font-size: 16px; }
+    .producing-box { margin-top: 24px; background: var(--grey-box); border-radius: 16px; padding: 20px 22px; border-left: 6px solid var(--teal); }
+    .producing-box h2 { margin: 0 0 10px; font-size: 22px; color: var(--teal-dark); }
+    .producing-box p { margin: 8px 0; }
+    .section { margin-top: 28px; border: 1px solid var(--line); border-radius: 18px; padding: 24px; background: #ffffff; }
+    .section h2 { margin: 0 0 8px; font-size: 25px; color: var(--teal-dark); }
+    .section .section-intro { margin: 0 0 14px; color: var(--muted); }
+    .prompt-box { background: #fafcfc; border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; margin-bottom: 16px; }
+    .prompt-label { display: block; margin-bottom: 6px; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--teal); }
+    .prompt { margin: 0; font-family: "Times New Roman",Times,serif; font-style: italic; color: #5b6770; font-size: 17px; }
+    label.field-label { display: block; margin-bottom: 8px; font-size: 16px; font-weight: 700; color: var(--text); }
+    .field-note { margin: -4px 0 10px; color: var(--muted); font-size: 14px; }
+    input[type="text"], textarea, select { width: 100%; border: 1px solid #b5c7cd; border-radius: 12px; padding: 12px 14px; font-family: Arial,sans-serif; font-size: 15px; color: var(--text); background: #ffffff; transition: border-color 0.15s, box-shadow 0.15s; }
+    input:focus, textarea:focus, select:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(0,111,121,0.12); outline: none; }
+    textarea { min-height: 130px; resize: vertical; }
+    .compact-area { min-height: 80px; }
+    .two-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
+    .check-item { border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; background: #fafcfc; margin-bottom: 12px; }
+    .check-item-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+    .check-item-title { font-weight: 700; font-size: 15px; color: var(--teal-dark); flex: 1; }
+    .check-item-ref { font-size: 12px; color: var(--muted); white-space: nowrap; }
+    .check-area-label { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--teal); margin: 24px 0 10px; }
+    .check-two-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; }
+    .subtle-box { margin-top: 16px; background: var(--orange-soft); border: 1px solid #f3cfac; border-radius: 14px; padding: 16px; }
+    .subtle-box h3 { margin: 0 0 8px; font-size: 18px; color: #7d4b12; }
+    .subtle-box p { margin: 6px 0; color: #6d4f27; }
+    .status-list { display: grid; gap: 12px; margin-top: 18px; }
+    .status-item { border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; background: #ffffff; }
+    .status-row { display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+    .status-name { font-weight: 700; color: var(--text); }
+    .status-text { font-size: 13px; font-weight: 700; padding: 4px 8px; border-radius: 999px; white-space: nowrap; }
+    .status-text.complete { background: #e3f4e8; color: #1d6b38; }
+    .status-text.progress { background: #fff0e0; color: #8b5a20; }
+    .status-text.empty { background: #eef1f3; color: #5f6f78; }
+    .progress-bar { margin-top: 14px; height: 12px; background: #e8eef0; border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; width: 0; background: linear-gradient(90deg,var(--teal),#1794a0); transition: width 0.2s; }
+    .progress-copy { margin-top: 10px; font-size: 14px; color: var(--muted); }
+    .sidebar-card h2 { margin: 0 0 8px; font-size: 20px; color: var(--teal-dark); }
+    .sidebar-card p, .sidebar-card li { font-size: 13px; color: var(--muted); }
+    .sidebar-card ul { margin: 8px 0 0 16px; padding: 0; }
+    .helper-card { border-top: 6px solid var(--orange); }
+    .footer-space { height: 12px; }
+    @media (max-width: 1100px) { .layout { grid-template-columns: 1fr; } .sidebar-wrap { position: static; } }
+    @media (max-width: 860px) { .two-grid, .check-two-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 760px) { .page { padding: 16px; } .main-card, .sidebar-card { padding: 20px; } h1 { font-size: 28px; } }
+    @media print { body { background: #fff; } .top-actions, .sidebar-wrap { display: none !important; } .layout { grid-template-columns: 1fr; } .main-card, .section, .producing-box { box-shadow: none; border: 1px solid #c6d0d5; } .page { max-width: none; padding: 0; } .section { page-break-inside: avoid; } }
+  </style>
+</head>
+<body>
+<div class="page">
+  <div class="top-actions">
+    <button class="action-btn" type="button" id="resetBtn">Reset worksheet</button>
+    <button class="action-btn" type="button" id="exportBtn">Export to Word</button>
+    <button class="action-btn" type="button" id="printBtn">Print or save as PDF</button>
+  </div>
+
+  <div class="layout">
+    <main class="main-card">
+      <p class="eyebrow">MMM760 | Week 8</p>
+      <h1>Activity 4 | Legal Compliance Checklist</h1>
+      <p class="intro">Complete a legal compliance self-assessment for your practice business across four obligation areas: Fair Work, tax registration and reporting, insurance, and record-keeping. Rate each item honestly and identify the actions needed to address any gaps.</p>
+
+      <section class="producing-box">
+        <h2>What you're producing</h2>
+        <p>Each compliance item rated as In place, In progress, or Not yet addressed — specific to your practice business at its current stage.</p>
+        <p>One specific action with a target date for each item rated In progress or Not yet addressed.</p>
+        <p>At least one area where professional advice is needed, with the specific question identified.</p>
+        <p>A brief reflection on what the checklist reveals about the business's compliance position.</p>
+      </section>
+
+      <!-- Section 1: Context -->
+      <section class="section">
+        <h2>1. Your practice business</h2>
+        <p class="section-intro">The compliance obligations that apply depend on the business's specific stage, employees, and revenue. Set that context here.</p>
+        <div class="two-grid">
+          <div>
+            <label class="field-label" for="businessName">Business name</label>
+            <input type="text" id="businessName" placeholder="Name your practice business">
+          </div>
+          <div>
+            <label class="field-label" for="currentStructure">Business structure</label>
+            <select id="currentStructure">
+              <option value="">Select structure</option>
+              <option>Sole trader</option>
+              <option>Partnership</option>
+              <option>Company (Pty Ltd)</option>
+              <option>Discretionary trust</option>
+              <option>Not yet decided</option>
+            </select>
+          </div>
+        </div>
+        <div class="two-grid" style="margin-top:12px;">
+          <div>
+            <label class="field-label" for="employees">Employees or contractors</label>
+            <select id="employees">
+              <option value="">Select</option>
+              <option>No staff — owner only</option>
+              <option>1–2 casual employees or contractors</option>
+              <option>3–5 employees (mix of casual and part-time)</option>
+              <option>More than 5 employees</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="revenue">Approximate annual revenue</label>
+            <select id="revenue">
+              <option value="">Select</option>
+              <option>Under $30,000</option>
+              <option>$30,000 to $75,000</option>
+              <option>$75,000 to $150,000</option>
+              <option>Over $150,000</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Fair Work -->
+      <section class="section">
+        <h2>2. Fair Work obligations</h2>
+        <p class="section-intro">Rate each item for your practice business, then write a specific action for any item that is not yet in place. These obligations apply from the moment the business has its first employee.</p>
+
+        <div class="prompt-box">
+          <span class="prompt-label">Note</span>
+          <p class="prompt">If your practice business has no employees, rate items as Not applicable and explain why in the notes field. Some obligations become relevant immediately upon engaging a first casual or contractor.</p>
+        </div>
+
+        <div class="check-item">
+          <div class="check-item-header">
+            <span class="check-item-title">National Employment Standards (NES) — all employees receive minimum entitlements including annual leave (4 weeks p.a. for full-time), personal/carer's leave (10 days p.a.), and correct notice on termination</span>
+            <span class="check-item-ref">Fair Work Act 2009</span>
+          </div>
+          <div class="check-two-grid">
+            <div>
+              <label class="field-label" for="fw1Status">Status</label>
+              <select id="fw1Status">
+                <option value="">Select</option>
+                <option>In place</option>
+                <option>In progress</option>
+                <option>Not yet addressed</option>
+                <option>Not applicable — no employees</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="fw1Action">Action required (if not In place)</label>
+              <textarea id="fw1Action" class="compact-area" placeholder="Specific action and target date, or 'No action required'."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <div class="check-item-header">
+            <span class="check-item-title">Modern Award compliance — correct award identified for each employee's classification, and pay rates meet or exceed the award rate including penalty rates for weekend, evening, and public holiday work</span>
+            <span class="check-item-ref">Use calculate.fairwork.gov.au</span>
+          </div>
+          <div class="check-two-grid">
+            <div>
+              <label class="field-label" for="fw2Status">Status</label>
+              <select id="fw2Status">
+                <option value="">Select</option>
+                <option>In place</option>
+                <option>In progress</option>
+                <option>Not yet addressed</option>
+                <option>Not applicable — no employees</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="fw2Action">Action required (if not In place)</label>
+              <textarea id="fw2Action" class="compact-area" placeholder="e.g. Identify the applicable Modern Award for casual market staff using the Fair Work Pay Calculator. Confirm current base rate and Saturday penalty rate before next shift. Target: this week."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <div class="check-item-header">
+            <span class="check-item-title">Casual loading — casual employees receive 25% loading on top of their base award rate, in lieu of leave entitlements</span>
+            <span class="check-item-ref">Fair Work Act 2009</span>
+          </div>
+          <div class="check-two-grid">
+            <div>
+              <label class="field-label" for="fw3Status">Status</label>
+              <select id="fw3Status">
+                <option value="">Select</option>
+                <option>In place</option>
+                <option>In progress</option>
+                <option>Not yet addressed</option>
+                <option>Not applicable — no casual employees</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="fw3Action">Action required (if not In place)</label>
+              <textarea id="fw3Action" class="compact-area" placeholder="Specific action and target date, or 'No action required'."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <div class="check-item-header">
+            <span class="check-item-title">Superannuation Guarantee — 12% of ordinary time earnings contributed quarterly to each eligible employee's superannuation fund, on time</span>
+            <span class="check-item-ref">Superannuation Guarantee (Admin) Act 1992</span>
+          </div>
+          <div class="check-two-grid">
+            <div>
+              <label class="field-label" for="fw4Status">Status</label>
+              <select id="fw4Status">
+                <option value="">Select</option>
+                <option>In place</option>
+                <option>In progress</option>
+                <option>Not yet addressed</option>
+                <option>Not applicable — no eligible employees</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="fw4Action">Action required (if not In place)</label>
+              <textarea id="fw4Action" class="compact-area" placeholder="Specific action and target date, or 'No action required'."></textarea>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Tax -->
+      <section class="section">
+        <h2>3. Tax registration and reporting</h2>
+        <p class="section-intro">Rate each item for your practice business based on its current revenue and structure.</p>
+
+        <div class="check-item">
+          <div class="check-item-header">
+            <span class="check-item-title">ABN registered — Australian Business Number registered through the Australian Business Register (abr.gov.au)</span>
+            <span class="check-item-ref">Business Names Registration Act 2011</span>
+          </div>
+          <div class="check-two-grid">
+            <div>
+              <label class="field-label" for="tax1Status">Status</label>
+              <select id="tax1Status">
+                <option value="">Select</option>
+                <option>In place</option>
+                <option>In progress</option>
+                <option>Not yet addressed</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="tax1Action">Action required (if not In place)</label>
+              <textarea id="tax1Action" class="compact-area" placeholder="Specific action and target date, or 'No action required'."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <div class="check-item-header">
+            <span class="check-item-title">GST registration — registered for GST if annual turnover is at or likely to reach $75,000 (or $150,000 for not-for-profit bodies), and BAS lodged quarterly</span>
+            <span class="check-item-ref">GST Act 1999 — threshold $75,000</span>
+          </div>
+          <div class="check-two-grid">
+            <div>
+              <label class="field-label" for="tax2Status">Status</label>
+              <select id="tax2Status">
+                <option value="">Select</option>
+                <option>In place — registered and lodging BAS</option>
+                <option>In progress — approaching threshold</option>
+                <option>Not yet addressed — below threshold</option>
+                <option>Not required — below threshold and not approaching</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="tax2Action">Action required (if not In place)</label>
+              <textarea id="tax2Action" class="compact-area" placeholder="e.g. Current annual revenue is approximately $68,000. A new corporate contract would take revenue above $75,000. Register for GST before commencing that contract. Target: within two weeks of signing."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <div class="check-item-header">
+            <span class="check-item-title">PAYG withholding — tax withheld from employee wages at the correct rate and remitted to the ATO via BAS or separate reporting</span>
+            <span class="check-item-ref">Tax Administration Act 1953</span>
+          </div>
+          <div class="check-two-grid">
+            <div>
+              <label class="field-label" for="tax3Status">Status</label>
+              <select id="tax3Status">
+                <option value="">Select</option>
+                <option>In place</option>
+                <option>In progress</option>
+                <option>Not yet addressed</option>
+                <option>Not applicable — no employees</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="tax3Action">Action required (if not In place)</label>
+              <textarea id="tax3Action" class="compact-area" placeholder="Specific action and target date, or 'No action required'."></textarea>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: Insurance -->
+      <section class="section">
+        <h2>4. Insurance</h2>
+        <p class="section-intro">Rate each item. Note: public liability insurance is not legally required for most small businesses in most circumstances, but is practically essential for businesses that operate on client premises or at events.</p>
+
+        <div class="check-item">
+          <div class="check-item-header">
+            <span class="check-item-title">Workers' compensation insurance — compulsory for employers with employees in all Australian states and territories. Scheme is state-based: WorkSafe Victoria (Vic), icare (NSW), WorkCover Queensland (QLD), etc.</span>
+            <span class="check-item-ref">State-based legislation — compulsory</span>
+          </div>
+          <div class="check-two-grid">
+            <div>
+              <label class="field-label" for="ins1Status">Status</label>
+              <select id="ins1Status">
+                <option value="">Select</option>
+                <option>In place</option>
+                <option>In progress</option>
+                <option>Not yet addressed</option>
+                <option>Not applicable — no employees</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="ins1Action">Action required (if not In place)</label>
+              <textarea id="ins1Action" class="compact-area" placeholder="e.g. Register with WorkSafe Victoria before next engagement of casual staff. Confirm whether casual market workers meet the definition of 'worker' under Victorian law. Target: before next market event."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <div class="check-item-header">
+            <span class="check-item-title">Public liability insurance — covers third-party personal injury and property damage claims. Not legally required for most businesses, but often required by market venues, event organisers, and commercial contract counterparties</span>
+            <span class="check-item-ref">Strongly recommended — may be contractually required</span>
+          </div>
+          <div class="check-two-grid">
+            <div>
+              <label class="field-label" for="ins2Status">Status</label>
+              <select id="ins2Status">
+                <option value="">Select</option>
+                <option>In place</option>
+                <option>In progress</option>
+                <option>Not yet addressed</option>
+                <option>Not applicable — nature of business creates no third-party exposure</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="ins2Action">Action required (if not In place)</label>
+              <textarea id="ins2Action" class="compact-area" placeholder="e.g. Obtain quotes for public liability insurance before next market event. The corporate contract requires $20 million cover — confirm the appropriate level with an insurance broker. Target: this week."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <div class="check-item-header">
+            <span class="check-item-title">Other insurance relevant to this business — professional indemnity, business interruption, or other cover specific to the industry or client requirements</span>
+            <span class="check-item-ref">Assess based on business type</span>
+          </div>
+          <div class="check-two-grid">
+            <div>
+              <label class="field-label" for="ins3Status">Status</label>
+              <select id="ins3Status">
+                <option value="">Select</option>
+                <option>In place</option>
+                <option>In progress</option>
+                <option>Not yet addressed</option>
+                <option>Not applicable — no additional cover required</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="ins3Action">Action required (if not In place)</label>
+              <textarea id="ins3Action" class="compact-area" placeholder="Describe what type of additional cover may be needed and why — or explain why no additional cover is required."></textarea>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 5: Record-keeping -->
+      <section class="section">
+        <h2>5. Record-keeping</h2>
+        <p class="section-intro">Rate each item. Record-keeping obligations apply to all businesses — not only those with employees.</p>
+
+        <div class="check-item">
+          <div class="check-item-header">
+            <span class="check-item-title">Employment records — kept for each employee for a minimum of seven years: name, start date, employment type, pay rate, hours worked, leave taken, deductions, and superannuation contributions</span>
+            <span class="check-item-ref">Fair Work Act 2009 — 7 years minimum</span>
+          </div>
+          <div class="check-two-grid">
+            <div>
+              <label class="field-label" for="rec1Status">Status</label>
+              <select id="rec1Status">
+                <option value="">Select</option>
+                <option>In place</option>
+                <option>In progress</option>
+                <option>Not yet addressed</option>
+                <option>Not applicable — no employees</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="rec1Action">Action required (if not In place)</label>
+              <textarea id="rec1Action" class="compact-area" placeholder="Specific action and target date, or 'No action required'."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <div class="check-item-header">
+            <span class="check-item-title">Business financial records — all income and expenses, invoices, receipts, and tax records kept for a minimum of five years</span>
+            <span class="check-item-ref">Tax Administration Act 1953 — 5 years minimum</span>
+          </div>
+          <div class="check-two-grid">
+            <div>
+              <label class="field-label" for="rec2Status">Status</label>
+              <select id="rec2Status">
+                <option value="">Select</option>
+                <option>In place</option>
+                <option>In progress</option>
+                <option>Not yet addressed</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="rec2Action">Action required (if not In place)</label>
+              <textarea id="rec2Action" class="compact-area" placeholder="Specific action and target date, or 'No action required'."></textarea>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 6: Professional advice -->
+      <section class="section">
+        <h2>6. Professional advice</h2>
+        <p class="section-intro">Identify at least one area from your checklist where you would seek professional advice rather than self-assess. Knowing what you do not know — and naming the right professional to ask — is a key compliance skill.</p>
+
+        <div style="margin-bottom:16px;">
+          <label class="field-label" for="adviceArea">The compliance area where advice is needed</label>
+          <input type="text" id="adviceArea" placeholder="e.g. Workers' compensation obligations for casual staff, GST registration timing, award rate identification">
+        </div>
+        <div style="margin-bottom:16px;">
+          <label class="field-label" for="adviceQuestion">The specific question you would ask</label>
+          <p class="field-note">Be precise. "I need legal advice on employment" is not a question. "Does my casual market worker meet the definition of a worker under the Workplace Injury Rehabilitation and Compensation Act 2013 (Vic), and am I required to hold a WorkSafe premium policy before engaging them?" is a question.</p>
+          <textarea id="adviceQuestion" placeholder="Write the specific question you would take to a professional."></textarea>
+        </div>
+        <div>
+          <label class="field-label" for="adviceProfessional">The type of professional to approach</label>
+          <select id="adviceProfessional">
+            <option value="">Select</option>
+            <option>Accountant or registered tax agent</option>
+            <option>Employment lawyer or industrial relations advisor</option>
+            <option>Insurance broker</option>
+            <option>WorkSafe authority (state-specific)</option>
+            <option>Fair Work Ombudsman (free advice service)</option>
+            <option>ATO small business helpline (free)</option>
+            <option>Registered IP attorney or trade marks attorney</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- Section 7: Reflection -->
+      <section class="section">
+        <h2>7. Reflection</h2>
+        <p class="section-intro">Complete this after finishing all sections.</p>
+        <label class="field-label" for="reflection">What does the checklist reveal about the business's overall compliance position — and what is the single most urgent item to address?</label>
+        <p class="field-note">Two to three sentences.</p>
+        <textarea id="reflection" placeholder="e.g. The checklist revealed that the business has solid tax registration in place but has not addressed employment obligations systematically — two of the four Fair Work items are not yet actioned. The most urgent item is confirming the correct Modern Award rate for casual staff before the next shift, as underpaying an award rate creates a back-payment liability regardless of whether it was intentional. The GST registration question needs to be resolved before signing the corporate contract."></textarea>
+
+        <div class="subtle-box">
+          <h3>Quality check</h3>
+          <p>Have you assessed each item based on your practice business's actual stage — not a generic assessment?</p>
+          <p>Is each In progress or Not yet addressed item accompanied by a specific action and a realistic target date?</p>
+          <p>Is your professional advice question specific enough that a professional could answer it?</p>
+          <p>Workers' compensation: state-based — check the scheme for your operating state.</p>
+          <p>Public liability: not legally required for most businesses, but practically essential for many. Be accurate about which it is for your business.</p>
+        </div>
+      </section>
+
+      <div class="footer-space"></div>
+    </main>
+
+    <aside class="sidebar-wrap">
+      <section class="sidebar-card">
+        <h2>Your progress</h2>
+        <p>Use this panel to check what is finished before you export or print.</p>
+        <div class="progress-bar" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+        <p class="progress-copy" id="progressCopy">0 of 6 sections complete</p>
+        <div class="status-list">
+          <div class="status-item"><div class="status-row"><span class="status-name">Practice business</span><span class="status-text empty" id="statusContext">0 of 4</span></div></div>
+          <div class="status-item"><div class="status-row"><span class="status-name">Fair Work</span><span class="status-text empty" id="statusFW">0 of 4</span></div></div>
+          <div class="status-item"><div class="status-row"><span class="status-name">Tax</span><span class="status-text empty" id="statusTax">0 of 3</span></div></div>
+          <div class="status-item"><div class="status-row"><span class="status-name">Insurance</span><span class="status-text empty" id="statusIns">0 of 3</span></div></div>
+          <div class="status-item"><div class="status-row"><span class="status-name">Record-keeping</span><span class="status-text empty" id="statusRec">0 of 2</span></div></div>
+          <div class="status-item"><div class="status-row"><span class="status-name">Professional advice</span><span class="status-text empty" id="statusAdvice">0 of 3</span></div></div>
+        </div>
+      </section>
+
+      <section class="sidebar-card helper-card">
+        <h2>Key accuracy reminders</h2>
+        <ul>
+          <li>Casual loading is 25% — on top of the award base rate.</li>
+          <li>Super Guarantee rate: 12% of ordinary time earnings (from 1 July 2025).</li>
+          <li>GST threshold: $75,000 annual turnover.</li>
+          <li>Workers' comp is state-based — not a single federal scheme.</li>
+          <li>Public liability is not legally required for most businesses — be accurate.</li>
+          <li>Employment records: 7 years minimum.</li>
+          <li>Financial records: 5 years minimum.</li>
+        </ul>
+      </section>
+
+      <section class="sidebar-card">
+        <h2>Useful links</h2>
+        <ul>
+          <li><a href="https://calculate.fairwork.gov.au" target="_blank" rel="noopener">Fair Work Pay Calculator</a></li>
+          <li><a href="https://www.fairwork.gov.au" target="_blank" rel="noopener">Fair Work Ombudsman</a></li>
+          <li><a href="https://www.ato.gov.au" target="_blank" rel="noopener">ATO — GST and business tax</a></li>
+          <li><a href="https://www.worksafe.vic.gov.au" target="_blank" rel="noopener">WorkSafe Victoria</a></li>
+          <li><a href="https://www.abr.gov.au" target="_blank" rel="noopener">Australian Business Register</a></li>
+        </ul>
+      </section>
+    </aside>
+  </div>
+</div>
+
+<script>
+  const STORAGE_KEY = 'mmm760_week8_activity4_compliance_checklist';
+
+  function getText(id) { const el = document.getElementById(id); return el ? String(el.value).trim() : ''; }
+  function setStatus(id, t, cls) { const el = document.getElementById(id); if (el) { el.textContent = t; el.className = 'status-text ' + cls; } }
+  function countFilled(ids) { return ids.filter(id => getText(id) !== '').length; }
+
+  function updateProgress() {
+    const cContext = countFilled(['businessName','currentStructure','employees','revenue']);
+    const cFW = countFilled(['fw1Status','fw2Status','fw3Status','fw4Status']);
+    const cTax = countFilled(['tax1Status','tax2Status','tax3Status']);
+    const cIns = countFilled(['ins1Status','ins2Status','ins3Status']);
+    const cRec = countFilled(['rec1Status','rec2Status']);
+    const cAdvice = countFilled(['adviceArea','adviceQuestion','adviceProfessional']);
+    const cRefl = countFilled(['reflection']);
+
+    const sections = [cContext >= 4, cFW >= 4, cTax >= 3, cIns >= 3, cRec >= 2, cAdvice >= 2 && cRefl >= 1];
+    const done = sections.filter(Boolean).length;
+    document.getElementById('progressFill').style.width = (done / 6 * 100) + '%';
+    document.getElementById('progressCopy').textContent = done + ' of 6 sections complete';
+
+    setStatus('statusContext', cContext + ' of 4', cContext >= 4 ? 'complete' : cContext > 0 ? 'progress' : 'empty');
+    setStatus('statusFW', cFW + ' of 4', cFW >= 4 ? 'complete' : cFW > 0 ? 'progress' : 'empty');
+    setStatus('statusTax', cTax + ' of 3', cTax >= 3 ? 'complete' : cTax > 0 ? 'progress' : 'empty');
+    setStatus('statusIns', cIns + ' of 3', cIns >= 3 ? 'complete' : cIns > 0 ? 'progress' : 'empty');
+    setStatus('statusRec', cRec + ' of 2', cRec >= 2 ? 'complete' : cRec > 0 ? 'progress' : 'empty');
+    setStatus('statusAdvice', countFilled(['adviceArea','adviceQuestion','adviceProfessional']) + ' of 3',
+      cAdvice >= 3 ? 'complete' : cAdvice > 0 ? 'progress' : 'empty');
+  }
+
+  const ALL_IDS = ['businessName','currentStructure','employees','revenue',
+    'fw1Status','fw1Action','fw2Status','fw2Action','fw3Status','fw3Action','fw4Status','fw4Action',
+    'tax1Status','tax1Action','tax2Status','tax2Action','tax3Status','tax3Action',
+    'ins1Status','ins1Action','ins2Status','ins2Action','ins3Status','ins3Action',
+    'rec1Status','rec1Action','rec2Status','rec2Action',
+    'adviceArea','adviceQuestion','adviceProfessional','reflection'];
+
+  function saveState() {
+    const state = {};
+    ALL_IDS.forEach(id => { const el = document.getElementById(id); if (el) state[id] = el.value; });
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e) {}
+    updateProgress();
+  }
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) { const s = JSON.parse(raw); Object.keys(s).forEach(k => { const el = document.getElementById(k); if (el) el.value = s[k]; }); }
+    } catch(e) {}
+    updateProgress();
+  }
+
+  function escapeHtml(v) { return (v||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>'); }
+
+  function buildCheckRows(items) {
+    return items.map(([statusId, actionId, label]) => {
+      const status = getText(statusId);
+      const action = getText(actionId);
+      if (!status) return '';
+      return `<tr>
+        <td style="padding:8px;border:1px solid #b7c7cc;">${label}</td>
+        <td style="padding:8px;border:1px solid #b7c7cc;font-weight:700;">${escapeHtml(status)}</td>
+        <td style="padding:8px;border:1px solid #b7c7cc;">${escapeHtml(action)}</td>
+      </tr>`;
+    }).join('');
+  }
+
+  function exportToWord() {
+    saveState();
+    const docTitle = (getText('businessName')||'Week-8-Activity-4-Compliance-Checklist').replace(/[^a-z0-9\-\s]/gi,'').trim().replace(/\s+/g,'-');
+
+    const fwRows = buildCheckRows([
+      ['fw1Status','fw1Action','NES — minimum entitlements'],
+      ['fw2Status','fw2Action','Modern Award compliance and correct pay rates'],
+      ['fw3Status','fw3Action','Casual loading (25%)'],
+      ['fw4Status','fw4Action','Superannuation Guarantee (12%)'],
+    ]);
+    const taxRows = buildCheckRows([
+      ['tax1Status','tax1Action','ABN registered'],
+      ['tax2Status','tax2Action','GST registration (threshold $75,000)'],
+      ['tax3Status','tax3Action','PAYG withholding'],
+    ]);
+    const insRows = buildCheckRows([
+      ['ins1Status','ins1Action','Workers\' compensation insurance (state-based — compulsory for employers)'],
+      ['ins2Status','ins2Action','Public liability insurance'],
+      ['ins3Status','ins3Action','Other relevant insurance'],
+    ]);
+    const recRows = buildCheckRows([
+      ['rec1Status','rec1Action','Employment records (7 years minimum)'],
+      ['rec2Status','rec2Action','Business financial records (5 years minimum)'],
+    ]);
+
+    const tableStyle = 'width:100%;border-collapse:collapse;margin-top:8px;';
+    const thStyle = 'background:#b9d7e3;padding:8px;border:1px solid #7aa8bf;text-align:left;';
+
+    const content = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"></head>
+    <body style="font-family:Arial,sans-serif;color:#22313a;line-height:1.45;">
+    <h1 style="color:#0b4f57;">MMM760 | Week 8 Activity 4 | Legal Compliance Checklist</h1>
+    <p><strong>Business:</strong> ${escapeHtml(getText('businessName'))}</p>
+    <p><strong>Structure:</strong> ${escapeHtml(getText('currentStructure'))} &nbsp;|&nbsp; <strong>Employees:</strong> ${escapeHtml(getText('employees'))} &nbsp;|&nbsp; <strong>Revenue:</strong> ${escapeHtml(getText('revenue'))}</p>
+
+    <h2 style="color:#0b4f57;margin-top:20px;">Fair Work Obligations</h2>
+    <table style="${tableStyle}"><thead><tr><th style="${thStyle};width:45%;">Item</th><th style="${thStyle};width:20%;">Status</th><th style="${thStyle};width:35%;">Action required</th></tr></thead><tbody>${fwRows}</tbody></table>
+
+    <h2 style="color:#0b4f57;margin-top:20px;">Tax Registration and Reporting</h2>
+    <table style="${tableStyle}"><thead><tr><th style="${thStyle};width:45%;">Item</th><th style="${thStyle};width:20%;">Status</th><th style="${thStyle};width:35%;">Action required</th></tr></thead><tbody>${taxRows}</tbody></table>
+
+    <h2 style="color:#0b4f57;margin-top:20px;">Insurance</h2>
+    <table style="${tableStyle}"><thead><tr><th style="${thStyle};width:45%;">Item</th><th style="${thStyle};width:20%;">Status</th><th style="${thStyle};width:35%;">Action required</th></tr></thead><tbody>${insRows}</tbody></table>
+
+    <h2 style="color:#0b4f57;margin-top:20px;">Record-Keeping</h2>
+    <table style="${tableStyle}"><thead><tr><th style="${thStyle};width:45%;">Item</th><th style="${thStyle};width:20%;">Status</th><th style="${thStyle};width:35%;">Action required</th></tr></thead><tbody>${recRows}</tbody></table>
+
+    <h2 style="color:#0b4f57;margin-top:20px;">Professional Advice</h2>
+    <p><strong>Area requiring advice:</strong> ${escapeHtml(getText('adviceArea'))}</p>
+    <p><strong>Specific question:</strong><br>${escapeHtml(getText('adviceQuestion'))}</p>
+    <p><strong>Professional to approach:</strong> ${escapeHtml(getText('adviceProfessional'))}</p>
+
+    <h2 style="color:#0b4f57;margin-top:20px;">Reflection</h2>
+    <p>${escapeHtml(getText('reflection'))}</p>
+    </body></html>`;
+
+    const blob = new Blob(['\ufeff', content], { type: 'application/msword' });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob); link.download = docTitle + '.doc';
+    document.body.appendChild(link); link.click(); document.body.removeChild(link);
+    URL.revokeObjectURL(link.href);
+  }
+
+  function resetWorksheet() {
+    if (!window.confirm('Reset this worksheet and clear all saved entries?')) return;
+    document.querySelectorAll('input,textarea,select').forEach(f => { f.value = ''; });
+    try { localStorage.removeItem(STORAGE_KEY); } catch(e) {}
+    updateProgress();
+  }
+
+  document.querySelectorAll('input,textarea,select').forEach(f => { f.addEventListener('input', saveState); f.addEventListener('change', saveState); });
+  document.getElementById('resetBtn').addEventListener('click', resetWorksheet);
+  document.getElementById('exportBtn').addEventListener('click', exportToWord);
+  document.getElementById('printBtn').addEventListener('click', () => window.print());
+  loadState();
+</script>
+</body>
+</html>
